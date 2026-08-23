@@ -1,0 +1,8 @@
+g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+cmake version 3.22.1
+--- asan+ubsan ---
+xor-signal-codec check suite
+
+716 checks, 0 failures
+PASS
+exit=0

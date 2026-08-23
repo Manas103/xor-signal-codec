@@ -1,0 +1,30 @@
+=== python -m pytest python/tests -v ===
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.1.0, pluggy-1.6.0 -- C:\Users\Manas\AppData\Local\Programs\Python\Python312\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Manas\Downloads\Total Job Application process flow\projects\xor-signal-codec
+configfile: pytest.ini
+plugins: anyio-4.14.1
+collecting ... collected 19 items
+
+python/tests/test_codec.py::test_values_alias_the_decoder_buffer PASSED  [  5%]
+python/tests/test_codec.py::test_repeated_access_returns_the_same_buffer PASSED [ 10%]
+python/tests/test_codec.py::test_views_are_read_only PASSED              [ 15%]
+python/tests/test_codec.py::test_view_keeps_the_decoded_object_alive PASSED [ 21%]
+python/tests/test_codec.py::test_len_matches_the_header PASSED           [ 26%]
+python/tests/test_codec.py::test_round_trip_is_bit_exact[QuantizedSensor] PASSED [ 31%]
+python/tests/test_codec.py::test_round_trip_is_bit_exact[TickPrice] PASSED [ 36%]
+python/tests/test_codec.py::test_round_trip_is_bit_exact[Utilization] PASSED [ 42%]
+python/tests/test_codec.py::test_round_trip_is_bit_exact[SmoothPhysical] PASSED [ 47%]
+python/tests/test_codec.py::test_round_trip_is_bit_exact[HighEntropy] PASSED [ 52%]
+python/tests/test_codec.py::test_nan_and_infinity_survive_as_bit_patterns PASSED [ 57%]
+python/tests/test_codec.py::test_empty_stream PASSED                     [ 63%]
+python/tests/test_codec.py::test_mismatched_lengths_are_rejected PASSED  [ 68%]
+python/tests/test_codec.py::test_wrong_dtype_is_rejected PASSED          [ 73%]
+python/tests/test_codec.py::test_corrupt_blob_is_rejected PASSED         [ 78%]
+python/tests/test_codec.py::test_stats_agree_with_the_encoded_size PASSED [ 84%]
+python/tests/test_codec.py::test_value_paths_partition_the_samples PASSED [ 89%]
+python/tests/test_codec.py::test_quantized_sensor_beats_raw_float64 PASSED [ 94%]
+python/tests/test_codec.py::test_high_entropy_does_not_compress PASSED   [100%]
+
+============================= 19 passed in 0.22s ==============================

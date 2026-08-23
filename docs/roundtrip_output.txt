@@ -1,0 +1,19 @@
+Bit-exact round trip over 40000000 points, 2000000 per chunk, across all five signal families.
+
+  10000000 / 40000000 points verified
+  20000000 / 40000000 points verified
+  30000000 / 40000000 points verified
+  40000000 / 40000000 points verified
+
+Points:                40000000
+Elapsed:               7.06 s (5.66 M points/sec, encode + decode + compare)
+Raw size:              640.0 MB (16 bytes per point)
+Encoded size:          540.6 MB
+Overall ratio:         1.18x
+Value bits per point:  40.23 (against 64 raw)
+Timestamp bits/point:  67.89 (against 64 raw)
+Input FNV-1a:          ae604aed30c0a841
+Output FNV-1a:         ae604aed30c0a841
+Element mismatches:    0
+
+PASS: 40000000 points round-tripped bit-exactly.

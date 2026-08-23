@@ -1,0 +1,5 @@
+=== codec_test.exe ===
+xor-signal-codec check suite
+
+716 checks, 0 failures
+PASS

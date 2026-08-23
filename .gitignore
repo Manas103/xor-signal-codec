@@ -1,0 +1,34 @@
+# Build outputs
+build/
+build-asan/
+out/
+*.o
+*.obj
+*.exe
+*.pdb
+*.ilk
+*.exp
+*.lib
+*.so
+*.pyd
+*.log
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+venv/
+
+# IDE
+.vs/
+.idea/
+.vscode/
+
+# Encoded streams produced by the benchmarks. Regenerate with:
+#   build/codec_bench 2000000
+#   build/roundtrip_verify 40000000
+*.xsc

@@ -1,0 +1,54 @@
+=== codec_bench.exe 2000000 (MSVC 2019, Release) ===
+xor-signal-codec benchmark: 2000000 samples per family
+Raw size per sample: 64 bits of float64 value + 64 bits of int64 timestamp.
+
+family               val bits    ts bits total bits      ratio   size MB  note
+----------------------------------------------------------------------------------------------------------------
+quantized-sensor         8.94      67.89      76.83      1.67x     19.21  2dp sensor reading, slow drift, long identical runs
+tick-price              29.97      67.89      97.85      1.31x     24.46  0.01 price grid, small moves, occasional jumps
+utilization             43.48      67.89     111.37      1.15x     27.84  1dp bounded 0-100, mean reverting
+smooth-physical         52.56      67.89     120.45      1.06x     30.11  full float64 precision, smooth, no quantization
+high-entropy            66.23      67.89     134.12      0.95x     33.53  uniform random float64: the adversarial case
+
+family                encode MB/s    decode MB/s    encode Ms/s    decode Ms/s
+--------------------------------------------------------------------------------
+quantized-sensor            786.5          563.6          49.15          35.22
+tick-price                  489.7          486.8          30.60          30.42
+utilization                 403.3          402.5          25.21          25.16
+smooth-physical             382.3          403.9          23.89          25.24
+high-entropy                385.7          348.5          24.11          21.78
+
+Where the value bits went (counts per family)
+family                   xor == 0   window reuse     new window
+----------------------------------------------------------------
+quantized-sensor          1691290         308574            135
+tick-price                 764670        1205516          29813
+utilization                260962        1211668         527369
+smooth-physical                 0        1520956         479043
+high-entropy                    0         679652        1320347
+
+Timestamp delta-of-delta bucket usage
+family                 0 bits     7 bits     9 bits    12 bits    64 bits
+--------------------------------------------------------------------------
+quantized-sensor            0        126        389       3751    1995733
+tick-price                  2        140        406       3793    1995658
+utilization                 1        125        387       3686    1995800
+smooth-physical             0        145        387       3648    1995819
+high-entropy                1        120        424       3622    1995832
+
+MB/s figures are against the 16 bytes per sample the raw form would use,
+so they measure work done, not bytes written.
+
+Timestamp cost against stamping resolution (tick-price family, identical arrivals)
+resolution        ts bits        0-bit        7-bit        9-bit       12-bit       64-bit
+--------------------------------------------------------------------------------------------
+1 ns                67.89            0           35           76          949       498939
+1 us                67.86          249            0            0         1063       498687
+100 us              64.59        25472            0            0            0       474527
+1 ms                44.35       176458            0            0            0       323541
+10 ms               17.03       380404            0            0            0       119595
+1 s                  1.16       498803            0            0            0         1196
+
+The values are identical in every row; only the stamping changes. At nanosecond
+resolution every delta-of-delta lands in the 64-bit bucket and the timestamps cost
+more than the raw int64 they replace.

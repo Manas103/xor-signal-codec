@@ -1,0 +1,44 @@
+=== python python/bench_readback.py 2000000 ===
+================================================================================================
+1. Compression through the Python binding, 2,000,000 samples per family
+================================================================================================
+family              val bits   ts bits     total    ratio    MB raw  MB coded  note
+------------------------------------------------------------------------------------------------
+quantized-sensor        8.94     67.89     76.83    1.67x     32.00     19.21  2dp sensor reading, slow drift, long identical runs
+tick-price             29.92     67.89     97.81    1.31x     32.00     24.45  0.01 price grid, small moves, occasional jumps
+utilization            43.45     67.89    111.34    1.15x     32.00     27.84  1dp bounded 0-100, mean reverting
+smooth-physical        52.56     67.89    120.45    1.06x     32.00     30.11  full float64 precision, smooth, no quantization
+high-entropy           66.23     67.89    134.12    0.95x     32.00     33.53  uniform random float64: the adversarial case
+
+================================================================================================
+2. Decode, then read from Python: view versus the copy a naive binding makes
+================================================================================================
+family               decode ms    view ns    copy ms   copy as % of decode
+------------------------------------------------------------------------------------------------
+quantized-sensor         55.60        400       1.74                  3.1%
+tick-price               72.28        400       1.83                  2.5%
+utilization              82.25        600       2.03                  2.5%
+smooth-physical          83.29        400       1.82                  2.2%
+high-entropy            100.21        400       1.90                  1.9%
+
+The view column is the whole handoff: a pointer, a shape and an owner reference,
+in a few hundred nanoseconds regardless of how many samples there are.
+
+The honest reading of the copy column: against a single decode, the extra copy is
+only a few percent, because decoding a compressed stream is far more expensive
+than memcpy. Zero copy is not what makes this fast. What it buys is that reading
+the decoded values N times costs the same as reading them once, and that a 16 MB
+allocation does not appear on every access. A consumer that scans a decoded stream
+in a loop is the case where this matters; a consumer that decodes and reads once
+would barely notice.
+
+================================================================================================
+3. Bit-exact round trip, checked in NumPy
+================================================================================================
+quantized-sensor   values bit-identical: True   timestamps identical: True   buffer aliased: True
+tick-price         values bit-identical: True   timestamps identical: True   buffer aliased: True
+utilization        values bit-identical: True   timestamps identical: True   buffer aliased: True
+smooth-physical    values bit-identical: True   timestamps identical: True   buffer aliased: True
+high-entropy       values bit-identical: True   timestamps identical: True   buffer aliased: True
+
+10,000,000 points round-tripped bit-exactly through the Python path.
